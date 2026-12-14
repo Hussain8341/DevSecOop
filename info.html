@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Backend Toolkit | Developer Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --line: #26364b;
+      --text: #e8eef8;
+      --muted: #9aabc1;
+      --accent: #70e1c1;
+      --blue: #9bb9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0, #1d3451 0, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 12px 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    main {
+      padding: 42px 0 72px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p,
+    .note {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #172438, var(--panel));
+    }
+
+    .card .number {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    h3 {
+      margin: 8px 0;
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .examples {
+      display: block;
+      margin-top: 14px;
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    .workflow {
+      margin-top: 40px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #101a2a;
+    }
+
+    .workflow p {
+      margin: 8px 0 0;
+      color: var(--muted);
+    }
+
+    footer {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 48px;
+      }
+
+      .wrap {
+        width: min(100% - 28px, 1080px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Practical field guide · Backend engineering</div>
+      <h1>The backend developer's toolkit</h1>
+      <p class="intro">
+        The right tools make services easier to build, test, ship, and operate.
+        Use this guide to understand what each category does and why it matters.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-heading">
+      <h2>Tools that power reliable services</h2>
+      <p>Choose tools that fit the problem, team, and production needs.</p>
+    </div>
+
+    <section class="grid" aria-label="Backend development tool categories">
+      <article class="card">
+        <span class="number">01 / BUILD</span>
+        <h3>Languages and runtimes</h3>
+        <p>Write the application and run it consistently across development
+          and production environments.</p>
+        <span class="examples">Examples: Java, .NET, Go, Node.js, Python</span>
+      </article>
+
+      <article class="card">
+        <span class="number">02 / SERVE</span>
+        <h3>Frameworks and API tools</h3>
+        <p>Handle requests, apply business rules, and define clear contracts
+          for web, mobile, and service clients.</p>
+        <span class="examples">Examples: ASP.NET Core, Spring, Express, FastAPI</span>
+      </article>
+
+      <article class="card">
+        <span class="number">03 / STORE</span>
+        <h3>Databases and caching</h3>
+        <p>Persist business data and speed up frequent reads. Good data
+          modeling protects consistency and performance.</p>
+        <span class="examples">Examples: PostgreSQL, SQL Server, Redis, MongoDB</span>
+      </article>
+
+      <article class="card">
+        <span class="number">04 / VERIFY</span>
+        <h3>Testing and API clients</h3>
+        <p>Catch regressions early and check API behavior before changes
+          reach users or dependent services.</p>
+        <span class="examples">Examples: xUnit, Jest, pytest, Postman</span>
+      </article>
+
+      <article class="card">
+        <span class="number">05 / COLLABORATE</span>
+        <h3>Version control and code review</h3>
+        <p>Track changes, work safely in parallel, and share feedback that
+          improves maintainability and quality.</p>
+        <span class="examples">Examples: Git, GitHub, GitLab, pull requests</span>
+      </article>
+
+      <article class="card">
+        <span class="number">06 / DELIVER</span>
+        <h3>Containers and CI/CD</h3>
+        <p>Automate builds and checks, package services, and deploy repeatably
+          with less manual error.</p>
+        <span class="examples">Examples: Docker, GitHub Actions, Kubernetes</span>
+      </article>
+
+      <article class="card">
+        <span class="number">07 / OPERATE</span>
+        <h3>Logs, metrics, and tracing</h3>
+        <p>See what a service is doing, diagnose failures, and understand
+          latency across service boundaries.</p>
+        <span class="examples">Examples: OpenTelemetry, Grafana, Prometheus</span>
+      </article>
+
+      <article class="card">
+        <span class="number">08 / PROTECT</span>
+        <h3>Security and configuration</h3>
+        <p>Manage secrets safely, identify vulnerable dependencies, and
+          reduce risk with least-privilege access.</p>
+        <span class="examples">Examples: secret managers, SAST, dependency scans</span>
+      </article>
+    </section>
+
+    <aside class="workflow">
+      <h2>Why this matters</h2>
+      <p>
+        Backend services support data, business workflows, and other teams.
+        A dependable toolkit helps prevent defects, shorten feedback loops,
+        protect sensitive information, and keep production services observable.
+        Start with the project's standards, then add tools to solve a clear need.
+      </p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap">Backend engineering · Tools are means to reliable outcomes.</div>
+  </footer>
+</body>
+</html>
