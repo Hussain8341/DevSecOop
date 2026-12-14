@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta
+    name="description"
+    content="A practical backend engineering learning roadmap for freshers and developers"
+  >
+  <title>Backend Career Path | Learning Roadmap</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --line: #26364b;
+      --text: #e8eef8;
+      --muted: #9aabc1;
+      --accent: #70e1c1;
+      --blue: #9bb9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0, #1d3451 0, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 12px 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    main {
+      padding: 42px 0 72px;
+    }
+
+    .roadmap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .stage {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #172438, var(--panel));
+    }
+
+    .stage-label {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin: 8px 0;
+      font-size: 1.6rem;
+      letter-spacing: -0.03em;
+    }
+
+    .stage > p,
+    .focus p,
+    footer {
+      color: var(--muted);
+    }
+
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 1rem;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li + li {
+      margin-top: 6px;
+    }
+
+    .goal {
+      margin-top: 20px;
+      padding: 14px;
+      border-left: 3px solid var(--blue);
+      border-radius: 4px;
+      background: #101a2a;
+      color: var(--text);
+    }
+
+    .focus {
+      margin-top: 22px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #101a2a;
+    }
+
+    .focus h2 {
+      font-size: 1.35rem;
+    }
+
+    .focus p {
+      margin-bottom: 0;
+    }
+
+    footer {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 48px;
+      }
+
+      .wrap {
+        width: min(100% - 28px, 1080px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">A practical learning roadmap</div>
+      <h1>Build your backend career, one step at a time</h1>
+      <p class="intro">
+        Focus on strong fundamentals first. Then grow into designing,
+        operating, and improving reliable services. Pick one language and
+        apply each concept in a working project.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="roadmap" aria-label="Backend developer learning stages">
+      <article class="stage">
+        <div class="stage-label">Stage 01 · Fresher / 0–1 year</div>
+        <h2>Learn the foundations</h2>
+        <p>Build confidence by understanding how a service works end to end.</p>
+
+        <h3>Core skills</h3>
+        <ul>
+          <li>Learn one language well: syntax, types, collections, and errors.</li>
+          <li>Understand HTTP, REST, JSON, status codes, and API basics.</li>
+          <li>Practice SQL, relational modeling, joins, indexes, and transactions.</li>
+          <li>Use Git, the command line, a debugger, and a code formatter.</li>
+          <li>Write unit and integration tests; learn to reproduce bugs.</li>
+          <li>Learn authentication basics, input validation, and safe secrets.</li>
+        </ul>
+
+        <h3>Build and practice</h3>
+        <ul>
+          <li>Create a small API with validation and clear error responses.</li>
+          <li>Connect a database and add migrations and useful tests.</li>
+          <li>Document setup and endpoints so another person can run the app.</li>
+        </ul>
+
+        <div class="goal">
+          <strong>Milestone:</strong> Build, test, explain, and run a small service.
+        </div>
+      </article>
+
+      <article class="stage">
+        <div class="stage-label">Stage 02 · 2+ years</div>
+        <h2>Grow into ownership</h2>
+        <p>Move from implementing features to making systems dependable.</p>
+
+        <h3>Deepen your skills</h3>
+        <ul>
+          <li>Design APIs and data models for change, compatibility, and scale.</li>
+          <li>Study query plans, caching, concurrency, and performance profiling.</li>
+          <li>Understand queues, retries, idempotency, and eventual consistency.</li>
+          <li>Learn service boundaries, distributed systems, and failure modes.</li>
+          <li>Use structured logs, metrics, traces, and actionable alerts.</li>
+          <li>Practice threat modeling, authorization, and dependency updates.</li>
+        </ul>
+
+        <h3>Lead and deliver</h3>
+        <ul>
+          <li>Own a feature from design and estimation through release and support.</li>
+          <li>Improve CI/CD, deployment safety, rollback, and incident response.</li>
+          <li>Write design notes; review code and share knowledge with teammates.</li>
+          <li>Use cloud and containers where they solve a real project need.</li>
+        </ul>
+
+        <div class="goal">
+          <strong>Milestone:</strong> Explain trade-offs and own a service in production.
+        </div>
+      </article>
+    </section>
+
+    <aside class="focus">
+      <h2>Make progress visible</h2>
+      <p>
+        Choose a project problem, write down the outcome, and break it into
+        small tasks. Ask for feedback, measure the result, and improve one
+        weakness at a time. Depth, clear communication, and dependable delivery
+        matter more than collecting tools or memorizing frameworks.
+      </p>
+    </aside>
+  </main>
+
+  <footer>
+    <div class="wrap">Backend career path · Keep learning through practical work.</div>
+  </footer>
+</body>
+</html>
