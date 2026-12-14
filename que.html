@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta
+    name="description"
+    content="Core Java and Spring Framework interview questions with official references"
+  >
+  <title>Java &amp; Spring Core | Interview Questions</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --line: #26364b;
+      --text: #e8eef8;
+      --muted: #9aabc1;
+      --accent: #70e1c1;
+      --blue: #9bb9ff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 85% 0, #1d3451 0, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.65 "Segoe UI", system-ui, sans-serif;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    .wrap {
+      width: min(1080px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 72px 0 42px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin: 12px 0;
+      font-size: clamp(2.4rem, 7vw, 4.8rem);
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .intro {
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 1.1rem;
+    }
+
+    main {
+      padding: 42px 0 72px;
+    }
+
+    .section {
+      margin-bottom: 42px;
+    }
+
+    .section-heading {
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.7rem;
+      letter-spacing: -0.03em;
+    }
+
+    .section-heading p {
+      margin: 6px 0 0;
+      color: var(--muted);
+    }
+
+    .questions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: linear-gradient(145deg, #172438, var(--panel));
+    }
+
+    .number {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    h3 {
+      margin: 8px 0;
+      font-size: 1.15rem;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .source {
+      display: inline-block;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+
+    footer {
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding-top: 48px;
+      }
+
+      .wrap {
+        width: min(100% - 28px, 1080px);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="eyebrow">Interview practice · Official documentation links</div>
+      <h1>Core Java &amp; Spring questions</h1>
+      <p class="intro">
+        Ten common fundamentals questions with short, documentation-based
+        answers. Follow each official source to check the details.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="section" aria-labelledby="java-heading">
+      <div class="section-heading">
+        <h2 id="java-heading">Core Java · 5 questions</h2>
+        <p>Language and standard-library fundamentals.</p>
+      </div>
+      <div class="questions">
+        <article class="card">
+          <div class="number">JAVA 01</div>
+          <h3>What is the equals and hashCode contract?</h3>
+          <p>
+            If two objects are equal according to equals, they must return the
+            same hash code. Unequal objects may still have the same hash code.
+          </p>
+          <a
+            class="source"
+            href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Java SE Object API</a>
+        </article>
+
+        <article class="card">
+          <div class="number">JAVA 02</div>
+          <h3>Does HashMap preserve order, and can it contain null?</h3>
+          <p>
+            HashMap makes no order guarantee. It permits a null key and
+            null values, and it is not synchronized.
+          </p>
+          <a
+            class="source"
+            href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/HashMap.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Java SE HashMap API</a>
+        </article>
+
+        <article class="card">
+          <div class="number">JAVA 03</div>
+          <h3>What is the difference between checked and unchecked exceptions?</h3>
+          <p>
+            Checked exceptions are subject to compile-time checking.
+            RuntimeException and Error, including their subclasses, are
+            unchecked exceptions.
+          </p>
+          <a
+            class="source"
+            href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-11.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Java Language Specification, Exceptions</a>
+        </article>
+
+        <article class="card">
+          <div class="number">JAVA 04</div>
+          <h3>What does it mean that String is immutable?</h3>
+          <p>
+            A String value is constant after creation; its contents cannot
+            be changed on that same String object.
+          </p>
+          <a
+            class="source"
+            href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Java SE String API</a>
+        </article>
+
+        <article class="card">
+          <div class="number">JAVA 05</div>
+          <h3>How does an interface differ from an abstract class?</h3>
+          <p>
+            A class can extend one class but implement multiple interfaces.
+            Interfaces support abstract, default, static, and private methods;
+            abstract classes can hold instance state and constructors.
+          </p>
+          <a
+            class="source"
+            href="https://docs.oracle.com/javase/specs/jls/se21/html/jls-9.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Java Language Specification, Interfaces</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="spring-heading">
+      <div class="section-heading">
+        <h2 id="spring-heading">Spring Core · 5 questions</h2>
+        <p>Container, dependency injection, bean management, and AOP.</p>
+      </div>
+      <div class="questions">
+        <article class="card">
+          <div class="number">SPRING 01</div>
+          <h3>What are IoC and dependency injection?</h3>
+          <p>
+            Inversion of Control means the container manages application
+            objects. Dependency injection is how the container supplies an
+            object's dependencies, such as through a constructor.
+          </p>
+          <a
+            class="source"
+            href="https://docs.spring.io/spring-framework/reference/core/beans/introduction.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Spring Framework, IoC Container</a>
+        </article>
+
+        <article class="card">
+          <div class="number">SPRING 02</div>
+          <h3>What is the default bean scope in Spring?</h3>
+          <p>
+            Singleton is the default: one shared bean instance per bean
+            definition per Spring IoC container. Prototype creates a new
+            instance when requested from the container.
+          </p>
+          <a
+            class="source"
+            href="https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Spring Framework, Bean Scopes</a>
+        </article>
+
+        <article class="card">
+          <div class="number">SPRING 03</div>
+          <h3>How does Spring resolve an autowired dependency?</h3>
+          <p>
+            Spring matches candidates by type. Use a qualifier to narrow
+            candidates; Primary marks a preferred candidate when several
+            beans match.
+          </p>
+          <a
+            class="source"
+            href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Spring Framework, Autowired</a>
+        </article>
+
+        <article class="card">
+          <div class="number">SPRING 04</div>
+          <h3>How can you run code during bean initialization or shutdown?</h3>
+          <p>
+            Declare initialization and destruction callbacks, for example
+            with @PostConstruct and @PreDestroy, to run lifecycle logic
+            around a managed bean.
+          </p>
+          <a
+            class="source"
+            href="https://docs.spring.io/spring-framework/reference/core/beans/factory-nature.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Spring Framework, Bean Lifecycle</a>
+        </article>
+
+        <article class="card">
+          <div class="number">SPRING 05</div>
+          <h3>What problem does Spring AOP solve?</h3>
+          <p>
+            AOP modularizes cross-cutting concerns. Spring AOP is proxy-based
+            and applies advice at method-execution join points.
+          </p>
+          <a
+            class="source"
+            href="https://docs.spring.io/spring-framework/reference/core/aop/introduction-defn.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Proof: Spring Framework, AOP Concepts</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      References: Oracle Java SE 21 API and Language Specification;
+      Spring Framework Reference.
+    </div>
+  </footer>
+</body>
+</html>
