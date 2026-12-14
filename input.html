@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Name and Address Form</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --line: #33445b;
+      --text: #e8eef8;
+      --muted: #9aabc1;
+      --accent: #70e1c1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 85% 0, #1d3451 0, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+
+    .form-card {
+      width: min(100%, 520px);
+      padding: 32px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(145deg, #172438, var(--panel));
+      box-shadow: 0 24px 70px #0005;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 8px 0;
+      font-size: 2rem;
+      letter-spacing: -0.04em;
+    }
+
+    .hint {
+      margin: 0 0 24px;
+      color: var(--muted);
+    }
+
+    .field {
+      display: grid;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    label {
+      font-weight: 600;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 14px;
+      background: #0c1523;
+      color: var(--text);
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #8293aa;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      outline: 2px solid #70e1c144;
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 480px) {
+      .form-card {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="form-card">
+    <div class="eyebrow">Contact details</div>
+    <h1>Your information</h1>
+    <p class="hint">Enter your name and address below.</p>
+
+    <form>
+      <div class="field">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          placeholder="e.g. Alex Morgan"
+          autocomplete="name"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label for="address">Address</label>
+        <textarea
+          id="address"
+          name="address"
+          placeholder="Street, city, state, and postal code"
+          autocomplete="street-address"
+          required
+        ></textarea>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

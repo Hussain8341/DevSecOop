@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Time of Day</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b1220;
+      --panel: #121d2e;
+      --line: #33445b;
+      --text: #e8eef8;
+      --muted: #9aabc1;
+      --accent: #70e1c1;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      display: grid;
+      min-height: 100vh;
+      margin: 0;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(ellipse at 85% 0, #1d3451 0, var(--bg) 42%);
+      color: var(--text);
+      font: 16px/1.5 "Segoe UI", system-ui, sans-serif;
+    }
+
+    main {
+      width: min(100%, 560px);
+      padding: clamp(28px, 7vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: linear-gradient(145deg, #172438, var(--panel));
+      box-shadow: 0 24px 70px #0005;
+      text-align: center;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 16px 0 8px;
+      font-size: clamp(2rem, 8vw, 3.5rem);
+      letter-spacing: -0.05em;
+      line-height: 1.1;
+    }
+
+    .wish {
+      min-height: 3em;
+      margin: 0 auto 34px;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .clock {
+      margin: 0;
+      font-size: clamp(2.5rem, 12vw, 5rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 1.1;
+    }
+
+    .date {
+      margin: 12px 0 0;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="eyebrow">A little note for right now</div>
+    <h1 id="greeting">Hello!</h1>
+    <p class="wish" id="wish">Wishing you a lovely day.</p>
+    <time class="clock" id="clock" aria-label="Current local time"></time>
+    <p class="date" id="date"></p>
+  </main>
+
+  <script>
+    const greeting = document.getElementById("greeting");
+    const wish = document.getElementById("wish");
+    const clock = document.getElementById("clock");
+    const date = document.getElementById("date");
+
+    const greetings = [
+      { start: 5, end: 12, title: "Good morning!", wish: "May your morning be bright and your day full of possibility." },
+      { start: 12, end: 17, title: "Good afternoon!", wish: "Wishing you a happy, productive rest of your day." },
+      { start: 17, end: 21, title: "Good evening!", wish: "Hope your evening is peaceful and filled with little joys." },
+      { start: 21, end: 5, title: "Good night!", wish: "Wishing you a calm night and a restful sleep." }
+    ];
+
+    const timeFormatter = new Intl.DateTimeFormat(undefined, {
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit"
+    });
+    const dateFormatter = new Intl.DateTimeFormat(undefined, {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const hour = now.getHours();
+      const period = greetings.find(({ start, end }) =>
+        start < end ? hour >= start && hour < end : hour >= start || hour < end
+      );
+
+      greeting.textContent = period.title;
+      wish.textContent = period.wish;
+      clock.textContent = timeFormatter.format(now);
+      clock.dateTime = now.toISOString();
+      date.textContent = dateFormatter.format(now);
+    }
+
+    updateClock();
+    window.setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
